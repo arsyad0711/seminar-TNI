@@ -25,7 +25,7 @@ Buka `index.html` langsung atau host di Netlify, GitHub Pages, atau Vercel (fold
 - Request memakai `Content-Type: text/plain` untuk menghindari preflight CORS yang tidak didukung Apps Script. Sukses ditentukan oleh `success: true` di JSON, bukan status HTTP.
 
 ## Catatan
-- Ukuran upload maks. 2 MB (JPG/PNG/PDF), diubah di `config.js` dan `CFG.MAX_PROOF_BYTES`.
+- Ukuran upload maks. 10 MB (JPG/PNG/PDF), diubah di `config.js` dan `CFG.MAX_PROOF_BYTES`.
 - Setelah pendaftaran tersimpan, backend mengirim konfirmasi ke peserta dan pemberitahuan ke `CFG.NOTIFICATION_EMAIL`. Status pengiriman ditampilkan di halaman; batas pengiriman mengikuti kuota harian Google Apps Script.
 - Daftar program studi di `index.html` adalah opsi umum; sesuaikan.
 - Hapus baris uji coba sebelum acara; jangan isi data palsu.

@@ -47,7 +47,7 @@ form.addEventListener("submit",async e=>{e.preventDefault();if(busy)return;toast
   if(CONFIG.GOOGLE_SCRIPT_URL.startsWith("YOUR_")){show("bad","Backend belum dikonfigurasi. Isi GOOGLE_SCRIPT_URL di config.js.");return}
   busy=true;btn.disabled=true;btn.textContent="MENGIRIM...";
   try{
-    const d={nama:form.nama.value,gender:form.gender.value,prodi:form.prodi.value,semester:form.semester.value,email:form.email.value,wa:form.wa.value,instansi:form.instansi.value,status:form.status.value,payment:form.payment.value,agree:true,website:form.website.value};
+    const d={nama:form.nama.value,gender:form.gender.value,prodi:form.prodi.value,semester:form.semester.value,email:form.email.value,wa:form.wa.value,instansi:form.instansi.value,status:form.status.value,payment:form.payment.value,agree:true,verificationField:form.verificationField.value};
     const f=form.proof.files[0];if(d.payment==="Transfer"&&f)d.proof={name:f.name,type:f.type,data:await b64(f)};
     // text/plain avoids CORS preflight, which Apps Script does not support
     const r=await fetch(CONFIG.GOOGLE_SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d)});

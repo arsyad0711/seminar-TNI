@@ -5,7 +5,7 @@ const CFG = {
   PREFIX: 'CYBER-2026-',
   NOTIFICATION_EMAIL: 'arsyad07112007@gmail.com',
   PROOF_FOLDER_NAME: 'CYBERSECURITY AI ERA - Bukti Transfer', // private folder, never shared publicly
-  MAX_PROOF_BYTES: 2 * 1024 * 1024,
+  MAX_PROOF_BYTES: 10 * 1024 * 1024,
   PROOF_TYPES: ['image/jpeg', 'image/png', 'application/pdf'],
   HEADERS: ['Registration ID','Timestamp','Nama Lengkap','Jenis Kelamin','Program Studi','Semester','Email','Nomor WhatsApp','Asal Instansi','Status Peserta','Metode Pembayaran','Status Pembayaran','Bukti Transfer','Status Kehadiran']
 };
@@ -15,9 +15,12 @@ function doGet() { return json_({ success: true, message: 'Registration API is r
 function doPost(e) {
   const lock = LockService.getScriptLock();
   try {
-    if (!e || !e.postData || e.postData.contents.length > 4 * 1024 * 1024) return fail_('Data tidak valid');
+    if (!e || !e.postData || e.postData.contents.length > 14 * 1024 * 1024) return fail_('Data tidak valid');
     const d = JSON.parse(e.postData.contents);
-    if (d.website) return fail_('Pendaftaran gagal diproses'); // honeypot
+    if (d.verificationField) {
+      console.warn('Registration rejected because the honeypot field was filled');
+      return fail_('Pendaftaran gagal diproses');
+    }
     const v = validate_(d);
     if (v) return fail_(v);
 
@@ -109,7 +112,8 @@ function validate_(d) {
     const p = d.proof;
     if (!p || !p.data) return 'Bukti transfer wajib diunggah';
     if (CFG.PROOF_TYPES.indexOf(p.type) < 0) return 'Format bukti transfer harus JPG, PNG, atau PDF';
-    if (p.data.length * 0.75 > CFG.MAX_PROOF_BYTES) return 'Ukuran bukti transfer maksimal 2 MB';
+    const padding = p.data.endsWith('==') ? 2 : p.data.endsWith('=') ? 1 : 0;
+    if (p.data.length * 3 / 4 - padding > CFG.MAX_PROOF_BYTES) return 'Ukuran bukti transfer maksimal 10 MB';
   }
   return null;
 }
