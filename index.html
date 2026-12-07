@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cybersecurity in the AI Era | HIMTI UMBK</title>
+<meta name="description" content="Seminar Cybersecurity in the AI Era: Securing the Future of Intelligent Technology.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<a class="skip" href="#registration">Lewati ke formulir</a>
+<header id="top"><div class="bar">
+  <a class="brand" href="#home"><img src="assets/himti-logo.png" alt="Logo HIMTI UMBK"><img src="assets/satriayudha-waskita-logo.png" alt="Logo Satria Yudha Waskita"><span>Cybersecurity in the AI Era</span></a>
+  <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>
+  <nav id="nav"><a href="#home">Home</a><a href="#about">About Seminar</a><a href="#speakers">Speakers</a><a href="#info">Event Information</a><a href="#registration" class="navcta">Registration</a></nav>
+</div></header>
+<main>
+<section id="home" class="hero">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="hero-in">
+    <p class="tags">Cybersecurity • Artificial Intelligence • Digital Defense</p>
+    <h1>CYBERSECURITY<br>IN THE AI ERA</h1>
+    <p class="sub">Securing the Future of Intelligent Technology</p>
+    <p class="lead">Explore the evolving landscape of cybersecurity, artificial intelligence, emerging cyber threats, and modern digital defense in an era of intelligent technology.</p>
+    <div class="cta"><a class="btn" href="#registration">REGISTER NOW</a><a class="btn ghost" href="#about">EXPLORE SEMINAR</a></div>
+  </div>
+  <div class="hero-logos"><img src="assets/himti-logo.png" alt=""></div>
+</section>, 
+
+<section id="about" class="sec"><div class="wrap two">
+  <div><h2>Why security must change with AI</h2></div>
+  <div class="prose">
+    <p>AI brings technological progress alongside new cybersecurity challenges. AI technology can be used to create more convincing phishing messages, deepfakes, and large-scale automated attacks.</p>
+    <p>This seminar explores the evolving landscape of AI-powered cyber threats, the use of AI in digital defense, and strategies for building digital security and resilience for students, academics, and technology professionals.</p>
+    <p class="note"><strong>Explore the Threat. Understand the AI. Secure the Future.</strong></p>
+  </div>
+</div></section>
+
+<section id="speakers" class="sec alt"><div class="wrap">
+  <h2>Speakers</h2>
+  <div class="grid3" id="speakerGrid">
+    <article class="card spk"><div class="ph" aria-hidden="true">Foto</div><h3>[Nama pembicara]</h3><p class="role">[Jabatan]</p><p class="exp">[Bidang keahlian]</p><p>[Deskripsi singkat pembicara]</p></article>
+  </div>
+</div></section>
+
+<section id="info" class="sec"><div class="wrap">
+  <h2>Event Information</h2>
+  <dl class="grid3 info" id="infoGrid"></dl>
+</div></section>
+
+<section id="registration" class="sec alt"><div class="wrap narrow">
+  <h2>Registration</h2>
+  <p class="muted">Isi data dengan benar. Satu email hanya dapat mendaftar satu kali.</p>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+  <form id="regForm" novalidate>
+    <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+    <div class="row">
+      <div class="f"><label for="nama">Nama lengkap</label><input id="nama" name="nama" required autocomplete="name" placeholder="Sesuai identitas"><small class="err"></small></div>
+      <div class="f"><label for="gender">Jenis kelamin</label><select id="gender" name="gender" required><option value="">Pilih</option><option>Laki-laki</option><option>Perempuan</option></select><small class="err"></small></div>
+    </div>
+    <div class="row">
+      <div class="f"><label for="prodi">Program studi</label><select id="prodi" name="prodi" required><option value="">Pilih</option><option>Teknik Informatika</option><option>Sistem Informasi</option><option>Teknik Komputer</option><option>Lainnya</option></select><small class="err"></small></div>
+      <div class="f"><label for="semester">Semester</label><select id="semester" name="semester" required><option value="">Pilih</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>Lebih dari 8</option></select><small class="err"></small></div>
+    </div>
+    <div class="row">
+      <div class="f"><label for="email">Email aktif</label><input id="email" name="email" type="email" required autocomplete="email" placeholder="nama@email.com"><small class="err"></small></div>
+      <div class="f"><label for="wa">Nomor WhatsApp</label><input id="wa" name="wa" type="tel" required autocomplete="tel" placeholder="08xxxxxxxxxx"><small class="err"></small></div>
+    </div>
+    <div class="row">
+      <div class="f"><label for="instansi">Asal instansi / universitas</label><input id="instansi" name="instansi" required placeholder="Nama kampus atau instansi"><small class="err"></small></div>
+      <div class="f"><label for="status">Status peserta</label><select id="status" name="status" required><option value="">Pilih</option><option>Mahasiswa</option><option>Pelajar</option><option>Dosen / Guru</option><option>Umum</option></select><small class="err"></small></div>
+    </div>
+    <fieldset class="pay"><legend>Metode pembayaran</legend>
+      <label class="pc"><input type="radio" name="payment" value="Cash" required><span><b>💵 Cash Payment</b><em>Bayar langsung kepada panitia seminar.</em></span></label>
+      <label class="pc"><input type="radio" name="payment" value="Transfer"><span><b>🏦 Bank Transfer</b><em>Transfer ke rekening panitia lalu unggah bukti.</em></span></label>
+      <small class="err" id="payErr"></small>
+    </fieldset>
+    <div id="cashBox" class="box" hidden><p>Pembayaran dilakukan secara langsung kepada panitia seminar. Status pembayaran Anda: <b>Pending</b> sampai panitia mengonfirmasi.</p></div>
+    <div id="tfBox" class="box" hidden>
+      <dl id="bankInfo"></dl>
+      <p>Transfer sesuai nominal, lalu unggah bukti transfer (JPG, PNG, atau PDF, maks. 2 MB). Status: <b>Pending</b> sampai panitia memverifikasi.</p>
+      <div class="f"><label for="proof">Bukti transfer</label><input id="proof" name="proof" type="file" accept=".jpg,.jpeg,.png,.pdf"><small class="err"></small></div>
+    </div>
+    <label class="chk"><input type="checkbox" id="agree" name="agree" required><span>Saya menyatakan bahwa data yang saya masukkan benar dan bersedia mengikuti ketentuan seminar.</span></label>
+    <small class="err" id="agreeErr"></small>
+    <button class="btn full" id="submitBtn" type="submit">SUBMIT REGISTRATION</button>
+  </form>
+</div></section>
+</main>
+<footer><div class="wrap foot">
+  <div><h3>CYBERSECURITY IN THE AI ERA</h3><p>Securing the Future of Intelligent Technology</p><p class="muted">Organized by Himpunan Mahasiswa Teknik Informatika UMBK</p>
+  <div class="flogos"><img src="assets/himti-logo.png" alt="HIMTI UMBK"><img src="assets/satriayudha-waskita-logo.png" alt="Satria Yudha Waskita"></div></div>
+  <div id="contact"></div>
+</div><p class="copy" id="copy"></p></footer>
+<script src="config.js"></script><script src="script.js"></script>
+</body></html>
