@@ -1,6 +1,6 @@
 // Edit these values. Do not put secrets here.
 const CONFIG = {
-  GOOGLE_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbxnyIzD4mOxrrGqZE0xwg79PoEAieT2DK_tPd8mp62joZfXeOTZpzk3YDOS3wrTUM6d/exec",
+  GOOGLE_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbyhp_ZTzCZ35a882OxyY_QFphVjPRpE6SrP5co5IETs2OamuyAstegTS6_N9-DS8HC8/exec",
   MAX_FILE_MB: 10,
   EVENT: { // placeholders: replace with real data
     theme: "[Seminar theme]", date: "[Day, date]", time: "[Time]", place: "[Venue]",
